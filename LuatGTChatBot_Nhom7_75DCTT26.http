@@ -1,0 +1,29 @@
+@HostAddress = http://localhost:5203
+
+### Kiểm tra kết nối SQL Server
+GET {{HostAddress}}/api/health
+Accept: application/json
+
+### Hỏi chatbot
+POST {{HostAddress}}/api/chat
+Content-Type: application/json
+
+{
+  "question": "Đi xe máy vượt đèn đỏ bị phạt thế nào?"
+}
+
+### Hỏi chatbot dạng stream (Tuần 5) - mỗi dòng trả về là một JSON riêng
+POST {{HostAddress}}/api/chat/stream
+Content-Type: application/json
+
+{
+  "question": "Đi xe máy vượt đèn đỏ bị phạt thế nào?"
+}
+
+### Câu hỏi ngoài phạm vi (kỳ vọng: status = refused, trả trong event "done")
+POST {{HostAddress}}/api/chat/stream
+Content-Type: application/json
+
+{
+  "question": "Đi tàu hỏa không mua vé bị phạt bao nhiêu?"
+}
